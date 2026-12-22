@@ -7,38 +7,20 @@ from core.models import PublishedAndCreatedAt
 User = get_user_model()
 
 
-# Надо исправить:
-# В теории рассказывают про абстрактные модели, так что студенты знают,
-# что это и мы требуем от них реализацию.
 class Category(PublishedAndCreatedAt):
-    # Надо исправить:
-    # Все магические числа выносим в константы (не файл settings.py).
     title = models.CharField('Заголовок', max_length=FIELDS_MAX_LENGTH)
-    # Надо исправить:
-    # Для всех полей нужны verbose_name на русском языке.
     description = models.TextField('Описание')
     slug = models.SlugField(
         'Идентификатор',
-        # Надо исправить:
-        # Для полей is_published и slug нужен help_text на русском.
         help_text='Идентификатор страницы для URL; разрешены символы '
                   'латиницы, цифры, дефис и подчёркивание.',
         unique=True
     )
 
-    # Надо исправить:
-    # Не забываем наследовать мету от меты родителя,
-    # если у нас есть сортировка в мете родителя.
     class Meta(PublishedAndCreatedAt.Meta):
-        # Надо исправить:
-        # Для всех моделей нужны verbose_name и verbose_name_plural
-        # на русском языке.
         verbose_name = 'категория'
         verbose_name_plural = 'Категории'
 
-    # Можно лучше:
-    # Так как длина этого поля может быть большой, лучше его срезать
-    # и так же убрать срез в константу.
     def __str__(self) -> str:
         return self.title[:STR_LENGTH]
 
@@ -79,9 +61,6 @@ class Post(PublishedAndCreatedAt):
         verbose_name='Категория'
     )
 
-    # Надо исправить:
-    # Так как у поста, мы переопределяем сортировку, то наследовать
-    # мету от родителя не нужно.
     image = models.ImageField(
         'Изображение', upload_to='posts_images', blank=True
     )
